@@ -1,0 +1,85 @@
+% template/template.tex
+\RequirePackage{geometry}
+\geometry{paperwidth=160mm,paperheight=90mm,margin=2mm} % Beispiel: "Banner"-Format
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{ifthen}
+\RequirePackage{hyperref}
+\RequirePackage{adjustbox}
+
+
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- Fonts / Branding ----------
+% Setz hier deine Standard-Schrift
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{tgtermes} % oder weglassen
+\RequirePackage{tgheros} % TeX Gyre Heros (Helvetica-like)
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- Config "Variablen" ----------
+% Werte werden im main.tex überschrieben
+\newcommand{\DiagramTitle}{Title}
+\newcommand{\DiagramSubtitle}{Subtitle}
+\newcommand{\DiagramLogoPath}{../template/assets/logo.pdf}
+\newcommand{\DiagramFooterLeft}{}      % optional
+\newcommand{\DiagramFooterRight}{}     % optional
+\newcommand{\DiagramContentFile}{content.tex}
+\newcommand{\DiagramMaxContentHeight}{0.62\textheight}
+
+
+% ---------- Layout helpers ----------
+\newcommand{\HeaderBlock}{
+	\begin{minipage}[t]{0.78\linewidth}
+		{\Large\bfseries \DiagramTitle}\par
+		\vspace{1mm}
+		{\normalsize \DiagramSubtitle}\par
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.18\linewidth}
+		\raggedleft
+\includegraphics[height=10mm, width=\linewidth, keepaspectratio]{\DiagramLogoPath}
+	\end{minipage}
+	\vspace{2mm}\par
+	\hrule
+	\vspace{2mm}
+}
+
+\newcommand{\FooterBlock}{
+	\hrule
+	\vspace{2mm}
+	\small
+	\noindent
+	\begin{minipage}[t]{0.6\linewidth}
+		\DiagramFooterLeft
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.35\linewidth}
+		\raggedleft
+		\DiagramFooterRight
+	\end{minipage}
+}
+
+% ---------- Main document wrapper ----------
+\newcommand{\RenderDiagram}{
+	\begin{samepage}
+		\HeaderBlock
+		
+		% wichtig: kein center-Environment (macht unnötigen vertical glue)
+		{\centering
+			\adjustbox{
+				max width=\linewidth,
+				max totalheight=\DiagramMaxContentHeight,
+				keepaspectratio
+			}{\input{\DiagramContentFile}}
+			\par
+		}
+		
+		\ifthenelse{\equal{\DiagramFooterLeft}{} \AND \equal{\DiagramFooterRight}{}}{}{%
+			\vspace{2mm}
+			\FooterBlock
+		}
+	\end{samepage}
+}

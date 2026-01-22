@@ -1,0 +1,18 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+
+
+# Ignore all PDFs by default
+*.pdf
+
+# But keep exported PDFs
+!export/**/*.pdf
