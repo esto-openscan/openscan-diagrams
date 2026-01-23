@@ -22,10 +22,10 @@
 % ---------- Config "Variablen" ----------
 % Werte werden im main.tex überschrieben
 \newcommand{\DiagramTitle}{Title}
-\newcommand{\DiagramSubtitle}{Subtitle}
+\newcommand{\DiagramSubtitle}{}
 \newcommand{\DiagramLogoPath}{../template/assets/logo.pdf}
 \newcommand{\DiagramFooterLeft}{}      % optional
-\newcommand{\DiagramFooterRight}{}     % optional
+\newcommand{\DiagramFooterRight}{\href{http://openscan.eu}{openscan.eu}\\\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}     % optional
 \newcommand{\DiagramContentFile}{content.tex}
 \newcommand{\DiagramMaxContentHeight}{0.62\textheight}
 
@@ -34,15 +34,19 @@
 \newcommand{\HeaderBlock}{
 	\begin{minipage}[t]{0.78\linewidth}
 		{\Large\bfseries \DiagramTitle}\par
-		\vspace{1mm}
-		{\normalsize \DiagramSubtitle}\par
+		\ifthenelse{\equal{\DiagramSubtitle}{}}{}{%
+			\vspace{1mm}
+			{\normalsize \DiagramSubtitle}\par
+		}
 	\end{minipage}
 	\hfill
 	\begin{minipage}[t]{0.18\linewidth}
 		\raggedleft
-\includegraphics[height=10mm, width=\linewidth, keepaspectratio]{\DiagramLogoPath}
+		\raisebox{-0.8mm}{\includegraphics[height=10mm, width=\linewidth, keepaspectratio]{\DiagramLogoPath}}
 	\end{minipage}
-	\vspace{2mm}\par
+	\par
+	\ifthenelse{\equal{\DiagramSubtitle}{}}{}{\vspace{2mm}}
+	\nointerlineskip
 	\hrule
 	\vspace{2mm}
 }
@@ -50,16 +54,17 @@
 \newcommand{\FooterBlock}{
 	\hrule
 	\vspace{2mm}
-	\small
-	\noindent
-	\begin{minipage}[t]{0.6\linewidth}
-		\DiagramFooterLeft
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.35\linewidth}
-		\raggedleft
-		\DiagramFooterRight
-	\end{minipage}
+	{\scriptsize
+		\noindent
+		\begin{minipage}[t]{0.6\linewidth}
+			\DiagramFooterLeft
+		\end{minipage}
+		\hfill
+		\begin{minipage}[t]{0.35\linewidth}
+			\raggedleft
+			\DiagramFooterRight
+		\end{minipage}
+	}
 }
 
 % ---------- Main document wrapper ----------
@@ -71,14 +76,14 @@
 		{\centering
 			\adjustbox{
 				max width=\linewidth,
-				max totalheight=\DiagramMaxContentHeight,
+				height=\DiagramMaxContentHeight,
 				keepaspectratio
 			}{\input{\DiagramContentFile}}
 			\par
 		}
 		
 		\ifthenelse{\equal{\DiagramFooterLeft}{} \AND \equal{\DiagramFooterRight}{}}{}{%
-			\vspace{2mm}
+			\vfill
 			\FooterBlock
 		}
 	\end{samepage}

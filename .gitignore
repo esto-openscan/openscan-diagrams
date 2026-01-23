@@ -16,3 +16,6 @@
 
 # But keep exported PDFs
 !export/**/*.pdf
+
+# Ignore Jetbrains
+.idea
