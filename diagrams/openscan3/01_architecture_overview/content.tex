@@ -3,6 +3,7 @@
 \begin{tikzpicture}[
 	box/.style={
 		draw,
+		fill=white,
 		rounded corners,
 		align=center,
 		minimum width=0.92\linewidth,
@@ -14,23 +15,23 @@
 	
 	\node[box] (clients) {%
 		\textbf{CLIENTS}\\
-		(Web UI, Mobile Apps, Command Line Tools, Custom Scripts)
+		{\small (Web UI, Command Line Tools, Custom Scripts, Mobile Apps, ...)}
 	};
 	
 	\node[box, below=8mm of clients] (api) {%
-		\textbf{API LAYER (Routers)}\\
-		/cameras \quad /motors \quad /projects \quad /tasks
+		\textbf{API LAYER} {\small (Routers)}\\
+		{\small\ttfamily /cameras \quad /motors \quad /projects \quad /tasks}
 	};
 	
 	\node[box, below=8mm of api] (logic) {%
-		\textbf{BUSINESS LOGIC (Controllers)}\\
-		Hardware Controllers: Camera Control, Motor Control, Light Control\\
-		Service Controllers: Project Management, Scan Orchestration, Task Management
+		\textbf{BUSINESS LOGIC} {\small (Controllers)}\\
+		{\small Hardware Controllers: Camera, Motor, Light, Endstop, Button, ...}\\
+		{\small Service Controllers: Project Management, Scan Orchestration, Task Management, ...}
 	};
 	
 	\node[box, below=8mm of logic] (hw) {%
 		\textbf{PHYSICAL HARDWARE}\\
-		(Cameras, Stepper Motors, LEDs, Sensors, etc.)
+		{\small (Cameras, Stepper Motors, LEDs, Sensors, etc.)}
 	};
 	
 	\draw[arrow] (clients) -- node[right]{HTTP/REST API} (api);
