@@ -10,32 +10,32 @@
 		minimum height=1.2cm,
 		inner sep=6pt
 	},
-	arrow/.style={-Latex, thick}
+	arrow/.style={-Latex, ultra thick, shorten >=2pt, shorten <=2pt}
 	]
 	
 	\node[box] (clients) {%
 		\textbf{CLIENTS}\\
-		{\small (Web UI, Command Line Tools, Custom Scripts, Mobile Apps, ...)}
+		{\footnotesize (Web UI, Command Line Tools, Custom Scripts, Mobile Apps, ...)}
 	};
 	
-	\node[box, below=8mm of clients] (api) {%
-		\textbf{API LAYER} {\small (Routers)}\\
-		{\small\ttfamily /cameras \quad /motors \quad /projects \quad /tasks}
+	\node[box, below=10mm of clients] (api) {%
+		\textbf{API LAYER}\rlap{{\small\enspace(Routers)}}\\
+		{\footnotesize\ttfamily /cameras \quad /motors \quad /projects \quad /tasks}
 	};
 	
-	\node[box, below=8mm of api] (logic) {%
-		\textbf{BUSINESS LOGIC} {\small (Controllers)}\\
-		{\small Hardware Controllers: Camera, Motor, Light, Endstop, Button, ...}\\
-		{\small Service Controllers: Project Management, Scan Orchestration, Task Management, ...}
+	\node[box, below=10mm of api] (logic) {%
+		\textbf{BUSINESS LOGIC}\rlap{{\small\enspace(Controllers)}}\\
+		{\footnotesize Hardware Controllers: Camera, Motor, Light, Endstop, Button, ...}\\
+		{\footnotesize Service Controllers: Project Management, Scan Orchestration, Task Management, ...}
 	};
 	
-	\node[box, below=8mm of logic] (hw) {%
+	\node[box, below=10mm of logic] (hw) {%
 		\textbf{PHYSICAL HARDWARE}\\
-		{\small (Cameras, Stepper Motors, LEDs, Sensors, etc.)}
+		{\footnotesize (Cameras, Stepper Motors, LEDs, Sensors, etc.)}
 	};
 	
-	\draw[arrow] (clients) -- node[right]{HTTP/REST API} (api);
-	\draw[arrow] (api) -- node[right]{Function Calls} (logic);
-	\draw[arrow] (logic) -- node[right]{Hardware Commands} (hw);
+	\draw[arrow] (clients) -- node[right]{\scriptsize HTTP/REST API} (api);
+	\draw[arrow] (api) -- node[right]{\scriptsize Function Calls} (logic);
+	\draw[arrow] (logic) -- node[right]{\scriptsize Hardware Commands} (hw);
 	
 \end{tikzpicture}
