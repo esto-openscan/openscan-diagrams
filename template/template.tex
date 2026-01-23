@@ -1,6 +1,6 @@
 % template/template.tex
 \RequirePackage{geometry}
-\geometry{paperwidth=160mm,paperheight=90mm,margin=2mm} % Beispiel: "Banner"-Format
+\geometry{paperwidth=160mm,paperheight=90mm,margin=2mm} % "Landscape"-Format
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 \RequirePackage{ifthen}
@@ -11,13 +11,14 @@
 \RequirePackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 
-% ---------- Fonts / Branding ----------
-% Setz hier deine Standard-Schrift
+% ---------- Fonts ----------
+% Setz hier die Standard-Schrift
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage{tgtermes} % oder weglassen
 \RequirePackage{tgheros} % TeX Gyre Heros (Helvetica-like)
 \renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
 
 % ---------- Config "Variablen" ----------
 % Werte werden im main.tex überschrieben
@@ -25,51 +26,71 @@
 \newcommand{\DiagramSubtitle}{}
 \newcommand{\DiagramLogoPath}{../template/assets/logo.pdf}
 \newcommand{\DiagramFooterLeft}{}      % optional
-\newcommand{\DiagramFooterRight}{\href{http://openscan.eu}{openscan.eu}\\\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}     % optional
+\newcommand{\DiagramFooterRight}{}     % optional
 \newcommand{\DiagramContentFile}{content.tex}
-\newcommand{\DiagramMaxContentHeight}{0.62\textheight}
+\newcommand{\DiagramMaxContentHeight}{0.8\textheight}
+\newcommand{\DiagramBackgroundImage}{}
+\newcommand{\DiagramBackgroundOpacity}{0.175}
+\newcommand{\DiagramBadgeContent}{\href{http://openscan.eu}{openscan.eu}\\\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}
+\newcommand{\DiagramBadgeBoxColor}{white}
+\newcommand{\DiagramBadgeTextColor}{black}
+\newcommand{\DiagramBadgeWidth}{14mm} % breite
+\newcommand{\DiagramBadgeXShift}{-0mm} % x offset
+\newcommand{\DiagramBadgeYShift}{0mm} % y offset
+\newcommand{\DiagramTitleFont}{\large\bfseries}
+\newcommand{\DiagramSubtitleFont}{\normalsize}
+\newcommand{\DiagramBodyFont}{\normalsize}
+\newcommand{\DiagramFooterFont}{\tiny}
+
+\tikzset{every node/.append style={font=\DiagramBodyFont}}
 
 
 % ---------- Layout helpers ----------
 \newcommand{\HeaderBlock}{
-	\begin{minipage}[t]{0.78\linewidth}
-		{\Large\bfseries \DiagramTitle}\par
-		\ifthenelse{\equal{\DiagramSubtitle}{}}{}{%
-			\vspace{1mm}
-			{\normalsize \DiagramSubtitle}\par
-		}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.18\linewidth}
-		\raggedleft
-		\raisebox{-0.8mm}{\includegraphics[height=10mm, width=\linewidth, keepaspectratio]{\DiagramLogoPath}}
-	\end{minipage}
+	\noindent
+	\begin{tabular*}{\linewidth}{@{}p{0.82\linewidth}@{\extracolsep{\fill}}r@{\hspace{2mm}}}
+		{\raggedright
+			{\DiagramTitleFont \DiagramTitle}\par
+			\ifthenelse{\equal{\DiagramSubtitle}{}}{}{%
+				\vspace{1mm}
+				{\DiagramSubtitleFont \DiagramSubtitle}\par
+			}%
+		} &
+		\raisebox{-0.8mm}{\includegraphics[height=5mm]{\DiagramLogoPath}}
+	\end{tabular*}
 	\par
-	\ifthenelse{\equal{\DiagramSubtitle}{}}{}{\vspace{2mm}}
+	\ifthenelse{\equal{\DiagramSubtitle}{}}{\vspace{-3mm}}{\vspace{2mm}}
 	\nointerlineskip
-	\hrule
+	\noindent\hrule
 	\vspace{2mm}
 }
 
 \newcommand{\FooterBlock}{
-	\hrule
+	\par
+	\noindent\hrule
 	\vspace{2mm}
-	{\scriptsize
+	{\DiagramFooterFont
 		\noindent
-		\begin{minipage}[t]{0.6\linewidth}
-			\DiagramFooterLeft
-		\end{minipage}
-		\hfill
-		\begin{minipage}[t]{0.35\linewidth}
-			\raggedleft
-			\DiagramFooterRight
-		\end{minipage}
+		\setlength{\tabcolsep}{0pt}%
+		\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+			\DiagramFooterLeft &
+			\begin{tabular}[t]{@{}r@{}}
+				\DiagramFooterRight
+			\end{tabular}
+		\end{tabular*}
 	}
 }
 
 % ---------- Main document wrapper ----------
 \newcommand{\RenderDiagram}{
 	\begin{samepage}
+		\ifthenelse{\equal{\DiagramBackgroundImage}{}}{}{%
+			\begin{tikzpicture}[remember picture,overlay]
+				\node[opacity=\DiagramBackgroundOpacity] at (current page.center) {%
+					\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{\DiagramBackgroundImage}
+				};
+			\end{tikzpicture}
+		}
 		\HeaderBlock
 		
 		% wichtig: kein center-Environment (macht unnötigen vertical glue)
@@ -85,6 +106,22 @@
 		\ifthenelse{\equal{\DiagramFooterLeft}{} \AND \equal{\DiagramFooterRight}{}}{}{%
 			\vfill
 			\FooterBlock
+		}
+		
+		\ifthenelse{\equal{\DiagramBadgeContent}{}}{}{%
+			\begin{tikzpicture}[remember picture,overlay]
+				\node[anchor=south east,xshift=\DiagramBadgeXShift,yshift=\DiagramBadgeYShift] at (current page.south east) {%
+					{\DiagramFooterFont
+						\setlength{\fboxsep}{1mm}%
+						\color{\DiagramBadgeTextColor}%
+						\colorbox{\DiagramBadgeBoxColor}{%
+							\begin{minipage}{\DiagramBadgeWidth}
+								\raggedleft \DiagramBadgeContent
+							\end{minipage}
+						}%
+					}
+				};
+			\end{tikzpicture}
 		}
 	\end{samepage}
 }
