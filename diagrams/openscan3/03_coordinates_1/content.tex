@@ -1,0 +1,205 @@
+% Preamble:
+% \usepackage{tikz}
+% \usetikzlibrary{arrows.meta,calc}
+
+\tikzset{
+	miniInset/.style={
+		inner sep=1.5pt,
+		outer sep=0pt,
+		draw=black!35,
+		fill=white,
+		line width=0.25pt,
+		rounded corners=1pt
+	}
+}
+
+\begin{tikzpicture}[scale=1.8, >=Latex]
+	
+	\def\R{2}
+	\def\Rlab{2.05}      % label radius (slightly outside the circle)
+	\def\phiRay{35}
+	\def\rArc{0.55}
+
+\node[font=\bfseries, anchor=south] at (0,\R+0.3) {Turntable (viewed from top)};
+	
+	\coordinate (O) at (0,0);
+	
+	\begin{scope}[rotate=-90, transform shape=false]
+		
+		% Circle + axes
+		\draw[thick] (O) circle (\R);
+		\draw[thick,dashed] (O) -- (\R,0);
+		\draw[thick,dashed] (O) -- (-\R,0);
+		\draw[thick,dashed] (O) -- (0,\R);
+		\draw[thick,dashed] (O) -- (0,-\R);
+		
+		% Labels placed on a slightly larger radius (use angles)
+		% (anchors chosen so they sit outside nicely)
+		\node[anchor=north] at ($(O)+(0:\Rlab)$)   {$0^\circ$};
+		\node[anchor=west]  at ($(O)+(90:\Rlab)$)  {$90^\circ$};
+		\node[anchor=south] at ($(O)+(180:\Rlab)$) {$180^\circ$};
+		\node[anchor=east]  at ($(O)+(270:\Rlab)$) {$270^\circ$};
+		
+		% CCW indicator (optional)
+		\draw[->, thick] (0.85*\R,0) arc[start angle=0, end angle=30, radius=0.85*\R];
+		
+		% Example ray + phi arc
+		\draw[thick] (O) -- ++(\phiRay:\R);
+		
+		\draw[very thick] (O) ++(0:\rArc)
+		arc[start angle=0, end angle=\phiRay, radius=\rArc];
+		
+		\node at ($(O)+(\phiRay/2:\rArc*1.25)$) {$\varphi$};
+		
+		\fill (O) circle (0.03);
+	\end{scope}
+	
+	\node[miniInset, anchor=north west] at ($(current bounding box.north west)+(-0.5,-0.18)$) {
+		\includegraphics[width=1.5cm]{mini-top}
+	};
+\end{tikzpicture}
+
+\hspace{2cm}
+
+\begin{tikzpicture}[scale=1.8, >=Latex]
+
+	% --- Parameters ---
+	\def\R{2.0}
+	\def\tmin{12}
+	\def\tmax{125}
+	\def\tex{60} % example theta (reachable)
+	
+\node[font=\bfseries, anchor=south] at (1,\R+0.3) {Rotor (viewed from the side)};
+
+	% --- Angle conversion ---
+	% OpenScan: theta=0° up, increases downward
+	% TikZ: 0° right, CCW positive
+	\pgfmathsetmacro{\angMin}{90 - \tmin}
+	\pgfmathsetmacro{\angMax}{90 - \tmax}
+	\pgfmathsetmacro{\angRay}{90 - \tex}
+	\pgfmathsetmacro{\midRay}{90 - 0.5*\tex}
+	
+	\coordinate (O) at (0,0);
+	
+	% ------------------------------------------------------------
+	% UNREACHABLE regions (simple, light, plot-style hatch)
+	% ------------------------------------------------------------
+	
+	% theta in [0, tmin]
+	\path[
+	pattern=north west lines,
+	pattern color=black!30
+	]
+	(O) -- ++(90:\R)
+	arc[start angle=90, end angle=\angMin, radius=\R]
+	-- cycle;
+	
+	% theta in [tmax, 180]
+	\path[
+	pattern=north west lines,
+	pattern color=black!30
+	]
+	(O) -- ++(\angMax:\R)
+	arc[start angle=\angMax, end angle=-90, radius=\R]
+	-- cycle;
+	
+	% ------------------------------------------------------------
+	% REACHABLE region (blue overlay, hides hatch completely)
+	% ------------------------------------------------------------
+	
+	\path[
+	fill=blue!20,
+	opacity=0.35,
+	draw=none
+	]
+	(O) -- ++(\angMin:\R)
+	arc[start angle=\angMin, end angle=\angMax, radius=\R]
+	-- cycle;
+	
+	% clean boundary for readable edge
+	\draw[thick]
+	($(O)+(\angMin:\R)$)
+	arc[start angle=\angMin, end angle=\angMax, radius=\R];
+	
+	% ------------------------------------------------------------
+	% Axes and outer semicircle
+	% ------------------------------------------------------------
+	
+	\draw[thick, dashed] (O) -- (0,\R) node[above] {$0^\circ$};
+	\draw[thick, dashed] (O) -- (\R,0) node[right] {$90^\circ$};
+	\draw[thick, dashed] (O) -- (0,-\R) node[below] {$180^\circ$};
+	
+	\draw[thick]
+	(0,\R) arc[start angle=90, end angle=-90, radius=\R];
+	
+	% ------------------------------------------------------------
+	% Theta angle + example ray
+	% ------------------------------------------------------------
+	
+	\def\rArc{0.55}
+	
+	% direction indicator from 0° downwards toward theta
+	\draw[->, thick]
+		(O)+(90:0.8*\R)
+		arc[start angle=90, end angle={\angRay+5}, radius=0.8*\R];
+	
+	% angle arc with inline label
+	\draw[very thick]
+		(O) ++(90:\rArc)
+		arc[start angle=90, end angle=\angRay, radius=\rArc]
+	      node[pos=0.5, anchor=north east] {$\theta$};
+
+	
+	
+	% ray reaches outer semicircle
+	\draw[thick]
+	(O) -- ++(\angRay:\R);
+	
+	% origin
+	\fill (O) circle (0.03);
+	
+	% ------------------------------------------------------------
+	% Legend (compact, framed swatches, no outer box)
+	% ------------------------------------------------------------
+	
+	\begin{scope}[shift={(\R*0.88,-1.55)}]
+		\node[anchor=west] {
+			\begin{tabular}{@{}l l@{}}
+				
+				% reachable swatch
+				\tikz{
+					\draw[thin]
+					(0,0) rectangle (0.28,0.18);
+					\path[
+					fill=blue!20,
+					opacity=0.35
+					]
+					(0,0) rectangle (0.28,0.18);
+				}
+				&
+				\small reachable %:\ $\tmin^\circ \le \theta \le \tmax^\circ$
+				\\
+				
+				% unreachable swatch
+				\tikz{
+					\draw[thin]
+					(0,0) rectangle (0.28,0.18);
+					\path[
+					pattern=north west lines,
+					pattern color=black!30
+					]
+					(0,0) rectangle (0.28,0.18);
+				}
+				&
+				\small unreachable
+				\\
+				
+			\end{tabular}
+		};
+	\end{scope}
+	
+	\node[miniInset, anchor=north east] at ($(current bounding box.north east)+(0.18,-0.3)$) {
+		\includegraphics[width=2.5cm]{mini-side}
+	};
+	
+\end{tikzpicture}

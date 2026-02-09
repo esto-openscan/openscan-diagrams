@@ -1,0 +1,13 @@
+% Alternativ eigenes TikZ oder eine Grafik:
+\begin{tikzpicture}
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] (img) at (0,0) {\includegraphics[width=0.5\linewidth]{Kugelkoord-def.png}};
+
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt, align=left, text width=0.4\linewidth] (txt)
+    at ([xshift=9mm,yshift=-15mm]img.north east) {\textbf{From math to scanner hardware}\\[0.4em]
+    $\varphi$: rotation around the object\\[0.75em]
+    $\theta$: tilt angle from top-down (polar angle)\\[0.75em]
+    $r$ fixed by scanner geometry (distance from turntable to lens)};
+
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt, align=left, text width=0.5\linewidth] (src)
+    at ([yshift=-1.5mm]img.south west) {{\scriptsize Source: Wikimedia Commons “Kugelkoord-def.svg” by Ag2gaeh (CC BY-SA 4.0). Edits by Geek3.}};
+\end{tikzpicture}

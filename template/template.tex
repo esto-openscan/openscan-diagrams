@@ -2,6 +2,7 @@
 \RequirePackage{geometry}
 \geometry{paperwidth=160mm,paperheight=90mm,margin=2mm} % "Landscape"-Format
 \RequirePackage{graphicx}
+\RequirePackage{svg}
 \RequirePackage{xcolor}
 \RequirePackage{ifthen}
 \RequirePackage{hyperref}
@@ -9,7 +10,11 @@
 
 
 \RequirePackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
+\usetikzlibrary{positioning,arrows.meta,patterns,calc,angles,quotes}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
 
 % ---------- Fonts ----------
 % Setz hier die Standard-Schrift
@@ -37,12 +42,17 @@
 \newcommand{\DiagramBadgeWidth}{14mm} % breite
 \newcommand{\DiagramBadgeXShift}{-0mm} % x offset
 \newcommand{\DiagramBadgeYShift}{0mm} % y offset
+\newcommand{\DiagramHideLinks}{false}
 \newcommand{\DiagramTitleFont}{\large\bfseries}
 \newcommand{\DiagramSubtitleFont}{\normalsize}
 \newcommand{\DiagramBodyFont}{\normalsize}
 \newcommand{\DiagramFooterFont}{\tiny}
 
 \tikzset{every node/.append style={font=\DiagramBodyFont}}
+
+\InputIfFileExists{.diagram_export_overrides.tex}{\input{.diagram_export_overrides.tex}}{}
+
+\ifthenelse{\equal{\DiagramHideLinks}{true}}{\hypersetup{hidelinks}}{}
 
 
 % ---------- Layout helpers ----------
